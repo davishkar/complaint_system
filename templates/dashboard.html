@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Dashboard | Complaint Management System</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: rgba(255, 255, 255, 0.88);
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+            --danger: #ef4444;
+            --border: rgba(255,255,255,0.35);
+            --shadow: 0 20px 40px rgba(0,0,0,0.08);
+            --radius: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #dbeafe 0%, transparent 35%),
+                radial-gradient(circle at top right, #ede9fe 0%, transparent 35%),
+                linear-gradient(135deg, #eef2ff, #f8fafc);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 23, 42, 0.92);
+            color: white;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 8px 0 30px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            margin-bottom: 30px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .brand p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 6px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #e2e8f0;
+            padding: 14px 16px;
+            border-radius: 14px;
+            transition: 0.3s ease;
+            font-weight: 500;
+            display: block;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,0.12);
+            transform: translateX(4px);
+        }
+
+        .sidebar-footer {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 40px;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 28px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-danger {
+            background: white;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px;
+        }
+
+        .stat-card h4 {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stat-card .number {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-card .sub {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .table-card {
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h3 {
+            font-size: 22px;
+        }
+
+        .search-box input {
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #dbe3f0;
+            outline: none;
+            width: 250px;
+            background: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 14px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 14px;
+            background: rgba(99, 102, 241, 0.04);
+        }
+
+        tr:hover {
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        .status {
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-radius: 0 0 24px 24px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <h1>ResolveNow</h1>
+                    <p>Student/User Panel</p>
+                </div>
+
+                <nav class="menu">
+                    <a href="/dashboard" class="active">🏠 Dashboard</a>
+                    <a href="/add_complaint">📝 Add Complaint</a>
+                    <a href="/logout">🚪 Logout</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                Complaint Management System<br>
+                Final Year Project
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <div class="topbar">
+                <div class="welcome">
+                    <h2>Welcome, {{ name }}</h2>
+                    <p>Track your complaints and view live status updates from admin.</p>
+                </div>
+
+                <div class="top-actions">
+                 <!--  <a href="/add_complaint" class="btn btn-primary">+ Add Complaint</a> -->
+                    <a href="/logout" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="card stat-card">
+                    <h4>Total Complaints</h4>
+                    <div class="number" id="totalComplaints">0</div>
+                    <div class="sub">All complaints submitted</div>
+                </div>
+
+                <div class="card stat-card">
+                    <h4>Pending</h4>
+                    <div class="number" id="pendingComplaints">0</div>
+                    <div class="sub">Waiting for action</div>
+                </div>
+
+                <div class="card stat-card">
+                    <h4>In Progress</h4>
+                    <div class="number" id="progressComplaints">0</div>
+                    <div class="sub">Currently being handled</div>
+                </div>
+
+                <div class="card stat-card">
+                    <h4>Resolved</h4>
+                    <div class="number" id="resolvedComplaints">0</div>
+                    <div class="sub">Completed complaints</div>
+                </div>
+            </div>
+
+            <!-- Complaint Table -->
+            <div class="card table-card">
+                <div class="table-header">
+                    <h3>Your Complaints</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search complaints...">
+                    </div>
+                </div>
+
+                {% if complaints %}
+                <div class="table-wrapper">
+                    <table id="complaintTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in complaints %}
+                            <tr>
+                                <td>{{ complaint.title }}</td>
+                                <td>{{ complaint.department }}</td>
+                                <td data-status="{{ complaint.status }}">
+                                    {% if complaint.status == 'Pending' %}
+                                        <span class="status pending">Pending</span>
+                                    {% elif complaint.status == 'In Progress' %}
+                                        <span class="status progress">In Progress</span>
+                                    {% elif complaint.status == 'Resolved' %}
+                                        <span class="status resolved">Resolved</span>
+                                    {% else %}
+                                        <span class="status">{{ complaint.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ complaint.date_created }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                    <div class="empty">No complaints submitted yet.</div>
+                {% endif %}
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Search filter
+        const searchInput = document.getElementById("searchInput");
+        const table = document.getElementById("complaintTable");
+
+        if (searchInput && table) {
+            searchInput.addEventListener("keyup", function () {
+                const filter = this.value.toLowerCase();
+                const rows = table.querySelectorAll("tbody tr");
+
+                rows.forEach(row => {
+                    const text = row.innerText.toLowerCase();
+                    row.style.display = text.includes(filter) ? "" : "none";
+                });
+            });
+        }
+
+        // Count stats
+        const rows = document.querySelectorAll("#complaintTable tbody tr");
+        let total = rows.length;
+        let pending = 0, progress = 0, resolved = 0;
+
+        rows.forEach(row => {
+            const statusCell = row.querySelector("td[data-status]");
+            if (!statusCell) return;
+
+            const status = statusCell.getAttribute("data-status");
+            if (status === "Pending") pending++;
+            else if (status === "In Progress") progress++;
+            else if (status === "Resolved") resolved++;
+        });
+
+        const setText = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        };
+
+        setText("totalComplaints", total);
+        setText("pendingComplaints", pending);
+        setText("progressComplaints", progress);
+        setText("resolvedComplaints", resolved);
+    </script>
+
+</body>
+</html>

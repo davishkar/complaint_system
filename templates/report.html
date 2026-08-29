@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 180px;
+            background: #f4f6fb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📊 Complaint Reports</h2>
+
+    <div class="card">
+        <h3>Overall Summary</h3>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Pending</h3>
+                <p>{{ pending }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>In Progress</h3>
+                <p>{{ progress }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Resolved</h3>
+                <p>{{ resolved }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Department Wise Complaints</h3>
+
+        <table>
+            <tr>
+                <th>Department</th>
+                <th>Total Complaints</th>
+            </tr>
+
+            {% for dept, count in departments %}
+            <tr>
+                <td>{{ dept }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <a href="/admin" class="back">← Back to Admin Dashboard</a>
+
+</div>
+
+</body>
+</html>

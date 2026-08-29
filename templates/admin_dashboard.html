@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Complaint Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-bar {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .top-bar h2 {
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            background: #ff4d4d;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #e63939;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 20px;
+            color: #444;
+            font-size: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f4f6fb;
+            color: #333;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .status {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .progress {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .update-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(118,75,162,0.25);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar h2 {
+                font-size: 22px;
+            }
+
+            .dashboard-card h3 {
+                font-size: 20px;
+            }
+
+            .logout-btn {
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <h2>Admin Dashboard - Welcome {{ name }}</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="/reports" class="logout-btn" style="background:#17a2b8;">📊 Reports</a>
+    
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>All Complaints</h3>
+
+            {% if complaints %}
+            <table>
+               <tr>
+    <th>ID</th>
+    <th>User Name</th>
+    <th>Email</th>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Department</th>
+    <th>Status</th>
+    <th>Update Status</th>
+</tr>
+                {% for complaint in complaints %}
+<tr>
+    <td>{{ complaint.id }}</td>
+    <td>{{ complaint.user.name }}</td>
+    <td>{{ complaint.user.email }}</td>
+    <td>{{ complaint.title }}</td>
+    <td>{{ complaint.description }}</td>
+    <td>{{ complaint.department }}</td>
+    <td>
+        {% if complaint.status == 'Pending' %}
+            <span class="status pending">Pending</span>
+        {% elif complaint.status == 'In Progress' %}
+            <span class="status progress">In Progress</span>
+        {% elif complaint.status == 'Resolved' %}
+            <span class="status resolved">Resolved</span>
+        {% else %}
+            <span class="status">{{ complaint.status }}</span>
+        {% endif %}
+    </td>
+    <td>
+        <form action="/update_status/{{ complaint.id }}" method="POST" class="update-form">
+            <select name="status">
+                <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            </select>
+            <button type="submit" class="update-btn">Update</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+            </table>
+            {% else %}
+                <div class="empty-message">No complaints available yet.</div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

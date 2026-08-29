@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Complaint | Complaint Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #fff;
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #333;
+        }
+
+        .header p {
+            color: #777;
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.15);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display:block;
+            margin-top: 10px auto;
+        }ss
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(118,75,162,0.3);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Submit Complaint</h1>
+            <p>Fill the form below to register your complaint</p>
+        </div>
+
+        <form method="POST" id="complaintForm" novalidate>
+
+            <div class="form-group">
+                <label for="title">Complaint Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter complaint title" required>
+                <div class="error" id="titleError">Please enter at least 3 characters.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Complaint Description</label>
+                <textarea id="description" name="description" placeholder="Describe your complaint..." required></textarea>
+                <div class="error" id="descriptionError">Description must be at least 10 characters.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                    <option value="">-- Select Department --</option>
+                    <option value="Administration">Administration</option>
+                    <option value="IT Department">B-TECH Department</option>
+                    <option value="IT Department">MCA Department</option>
+                    <option value="IT Department">MBA Department</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Library">Library</option>
+                    <option value="Examination">Examination</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="Accounts">Accounts</option>
+                </select>
+                <div class="error" id="departmentError">Please select a department.</div>
+            </div>
+            <div class="center">
+            <button type="submit" class="btn">Submit Complaint</button>
+            </div>
+        </form>
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        const form = document.getElementById("complaintForm");
+        const titleInput = document.getElementById("title");
+        const descriptionInput = document.getElementById("description");
+        const departmentInput = document.getElementById("department");
+
+        const titleError = document.getElementById("titleError");
+        const descriptionError = document.getElementById("descriptionError");
+        const departmentError = document.getElementById("departmentError");
+
+        form.addEventListener("submit", function(e) {
+            let valid = true;
+
+            if (titleInput.value.trim().length < 3) {
+                titleError.style.display = "block";
+                valid = false;
+            } else {
+                titleError.style.display = "none";
+            }
+
+            if (descriptionInput.value.trim().length < 10) {
+                descriptionError.style.display = "block";
+                valid = false;
+            } else {
+                descriptionError.style.display = "none";
+            }
+
+            if (departmentInput.value === "") {
+                departmentError.style.display = "block";
+                valid = false;
+            } else {
+                departmentError.style.display = "none";
+            }
+
+            if (!valid) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>s
